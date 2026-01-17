@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>A Letter for You 💌</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #f8e8ef, #fdf4f8);
+  font-family: 'Poppins', sans-serif;
+  color: #4b2c38;
+  overflow: hidden;
+}
+
+.page {
+  display: none;
+  height: 100vh;
+  padding: 40px 30px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.page.active {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  color: #b03060;
+  margin-bottom: 20px;
+}
+
+p {
+  font-size: 1.05rem;
+  line-height: 1.9;
+}
+
+button {
+  margin-top: 30px;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 30px;
+  background: #b03060;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #8f244d;
+}
+
+.envelope {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.sparkle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #ffc0cb;
+  border-radius: 50%;
+  animation: sparkle 4s linear infinite;
+}
+
+@keyframes float {
+  0%,100% {transform: translateY(0);}
+  50% {transform: translateY(-10px);}
+}
+
+@keyframes sparkle {
+  from {transform: translateY(0); opacity: 1;}
+  to {transform: translateY(-100vh); opacity: 0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎶 Music -->
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/audio/2022/10/30/audio_9e0c7bcd49.mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active">
+  <div class="envelope">💌</div>
+  <h1>A Letter for You</h1>
+  <p>
+    This little letter was written with care,  
+    meant to be opened on a day that celebrates you.
+  </p>
+  <button onclick="nextPage()">Open the letter ✨</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <h1>Dear Damini 🌸</h1>
+  <p>
+    Today is a reminder of how beautifully you exist in this world.
+    You carry grace in the way you speak, warmth in the way you care,
+    and strength in the way you move forward. Your presence has a calm,
+    gentle energy that stays with people long after moments pass.
+  </p>
+  <button onclick="nextPage()">Continue 💕</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <h1>A Birthday Wish ✨</h1>
+  <p>
+    May this year bring you peace where you need it,
+    confidence where you doubt yourself,
+    and happiness that feels steady and real.
+    May you always know how valued you are,
+    not just today, but every day.
+  </p>
+  <button onclick="nextPage()">One last thing 🎀</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+  <h1>🎂 Happy Birthday Damini 🎂</h1>
+  <p>
+    This world is brighter because you are in it.
+    Never forget how special you are,
+    and how deeply you are appreciated.
+  </p>
+</div>
+
+<script>
+/* 🎂 DATE LOCK SETTINGS */
+const BIRTHDAY_MONTH = 0; // January
+const BIRTHDAY_DAY = 31;
+
+const pages = document.querySelectorAll('.page');
+let current = 0;
+
+function isBirthday() {
+  const now = new Date();
+  return now.getMonth() === BIRTHDAY_MONTH &&
+         now.getDate() === BIRTHDAY_DAY;
+}
+
+/* 🔒 LOCK BEFORE BIRTHDAY */
+if (!isBirthday()) {
+  pages.forEach((p, i) => {
+    if (i !== 0) p.style.display = "none";
+  });
+
+  pages[0].innerHTML = `
+    <div class="envelope">🔒💌</div>
+    <h1>Sealed with Care</h1>
+    <p>
+      This letter is lovingly sealed.<br>
+      Please come back on <b>31 January</b> ✨
+    </p>
+  `;
+}
+
+/* ▶️ PAGE NAVIGATION */
+function nextPage() {
+  if (!isBirthday()) return;
+  pages[current].classList.remove('active');
+  current++;
+  pages[current].classList.add('active');
+}
+
+/* ✨ SPARKLES */
+for (let i = 0; i < 40; i++) {
+  const s = document.createElement("div");
+  s.className = "sparkle";
+  s.style.left = Math.random()*100 + "vw";
+  s.style.bottom = Math.random()*100 + "vh";
+  s.style.animationDuration = (Math.random()*3+3)+"s";
+  document.body.appendChild(s);
+}
+</script>
+
+</body>
+</html>
